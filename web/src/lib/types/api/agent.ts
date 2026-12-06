@@ -7,7 +7,7 @@ const sleep = (delay: number) => {
 }
 
 const agent = axios.create({
-    baseURL: 'https://localhost:5001/api/v1',
+    baseURL: import.meta.env.VITE_API_URL,
 })
 
 agent.interceptors.response.use(async (response) => {

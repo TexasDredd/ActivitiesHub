@@ -14,6 +14,7 @@ export const useActivities = () => {
 
     const updateActivity = useMutation({
         mutationFn: async (activity: Activity) => {
+            console.log('Updating activity:', activity)
             await agent.put('/events', activity)
         },
         onSuccess: async () => {
@@ -21,5 +22,15 @@ export const useActivities = () => {
         },
     })
 
-    return { activities, isPending, updateActivity }
+    const createActivity = useMutation({
+        mutationFn: async (activity: Activity) => {
+            console.log('Creating activity:', activity)
+            await agent.post('/events', activity)
+        },
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ['activities'] })
+        },
+    })
+
+    return { activities, isPending, updateActivity, createActivity }
 }
