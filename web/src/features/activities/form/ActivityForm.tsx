@@ -1,13 +1,9 @@
 import { Box, Button, Paper, TextField, Typography } from '@mui/material'
 import { useActivities } from '../../../lib/types/hooks/useActivities'
 
-type Props = {
-    activity?: Activity
-    closeForm: () => void
-}
-
-export default function ActivityForm({ activity, closeForm }: Props) {
+export default function ActivityForm() {
     const { updateActivity, createActivity } = useActivities()
+    const activity = {} as Activity // Replace with actual activity data if needed
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
@@ -24,8 +20,6 @@ export default function ActivityForm({ activity, closeForm }: Props) {
         } else {
             await createActivity.mutateAsync(data as unknown as Activity)
         }
-
-        closeForm()
     }
 
     return (
@@ -78,9 +72,7 @@ export default function ActivityForm({ activity, closeForm }: Props) {
                     defaultValue={activity?.venue}
                 />
                 <Box sx={{ display: 'flex', justifyContent: 'end', gap: 3 }}>
-                    <Button onClick={closeForm} color="inherit">
-                        Cancel
-                    </Button>
+                    <Button color="inherit">Cancel</Button>
                     <Button
                         type="submit"
                         color="success"

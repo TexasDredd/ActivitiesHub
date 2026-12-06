@@ -11,10 +11,9 @@ import { useActivities } from '../../../lib/types/hooks/useActivities'
 
 type Props = {
     activity: Activity
-    selectActivity: (id: string) => void
 }
 
-export default function ActivityCard({ activity, selectActivity }: Props) {
+export default function ActivityCard({ activity }: Props) {
     const { deleteActivity } = useActivities()
 
     return (
@@ -45,7 +44,7 @@ export default function ActivityCard({ activity, selectActivity }: Props) {
                     </Button>
 
                     <Button
-                        onClick={() => selectActivity(activity.id)}
+                        onClick={() => {}}
                         size="medium"
                         variant="contained"
                     >
