@@ -8,6 +8,7 @@ import {
     Typography,
 } from '@mui/material'
 import { useActivities } from '../../../lib/types/hooks/useActivities'
+import { Link } from 'react-router'
 
 type Props = {
     activity: Activity
@@ -44,7 +45,8 @@ export default function ActivityCard({ activity }: Props) {
                     </Button>
 
                     <Button
-                        onClick={() => {}}
+                        component={Link}
+                        to={`/activities/${activity.id}`}
                         size="medium"
                         variant="contained"
                     >

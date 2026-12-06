@@ -6,21 +6,10 @@ import {
     CardMedia,
     Typography,
 } from '@mui/material'
-import { useActivities } from '../../../lib/types/hooks/useActivities'
+import Link from 'react-router'
 
-type Props = {
-    selectedActivity: Activity
-    cancelSelectActivity: () => void
-    openForm: (id: string) => void
-}
-
-export default function ActivityDetail({
-    selectedActivity,
-    cancelSelectActivity,
-    openForm,
-}: Props) {
-    const { activities } = useActivities()
-    const activity = activities?.find((a) => a.id === selectedActivity.id)
+export default function ActivityDetail() {
+    const activity = {} as Activity
 
     if (!activity) return <Typography variant="h5">Loading ...</Typography>
 
@@ -38,10 +27,14 @@ export default function ActivityDetail({
                 <Typography variant="body1">{activity.description}</Typography>
             </CardContent>
             <CardActions>
-                <Button onClick={() => openForm(activity.id)} color="primary">
+                <Button
+                    component={Link}
+                    to={`/activities/${activity.id}`}
+                    color="primary"
+                >
                     Edit
                 </Button>
-                <Button onClick={cancelSelectActivity} color="inherit">
+                <Button onClick={() => navigate('/activities')} color="inherit">
                     Cancel
                 </Button>
             </CardActions>
