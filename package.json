@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "@tanstack/react-query": "^5.108.4",
-    "react-router": "^8.5.3"
-  }
-}
