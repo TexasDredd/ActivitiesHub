@@ -6,12 +6,18 @@ import {
     CardMedia,
     Typography,
 } from '@mui/material'
-import Link from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
+import { useActivities } from '../../../lib/types/hooks/useActivities'
 
 export default function ActivityDetail() {
-    const activity = {} as Activity
+    const navigate = useNavigate()
+    const { id } = useParams()
+    const { activity, isLoadingActivity } = useActivities(id)
 
-    if (!activity) return <Typography variant="h5">Loading ...</Typography>
+    if (isLoadingActivity)
+        return <Typography variant="h5">Loading ...</Typography>
+    if (!activity)
+        return <Typography variant="h5">Activity not found</Typography>
 
     return (
         <Card sx={{ borderRadius: 3 }}>
